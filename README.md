@@ -75,5 +75,5 @@ Notas:
 
 El detalle de cada prompt está en el apartado "Prompts utilizados" de `informe.md`.
 
-- Claude (Anthropic, Sonnet 5.5): [Cristóbal: explicación de métodos, apoyo con el código y revisión de resultados].
-- [Herramienta y modelo de
+- Claude (Anthropic, Sonnet 5.5), usado por Cristóbal: Consultas de estudio sobre las fórmulas (cuadrática de P2.3, unicidad del polinomio de Newton, origen de Newton-Cotes n = 4 y elección del paso h).
+- [Herramienta y modelo], usado por Steven:
