@@ -36,3 +36,30 @@ def simpson_38_bloques(q, h):
     for i in range(0, len(q) - 1, 3):
         total += 3 * h / 8 * (q[i] + 3 * q[i + 1] + 3 * q[i + 2] + q[i + 3])
     return total
+
+def newton_cotes_n4_bloques(q, h):
+    """Newton-Cotes cerrada n=4 (Boole) por bloques de 4 tramos:
+    2h/45 * [7 f0 + 32 f1 + 12 f2 + 32 f3 + 7 f4]."""
+    total = 0.0
+    for i in range(0, len(q) - 1, 4):
+        total += 2 * h / 45 * (7 * q[i] + 32 * q[i + 1] + 12 * q[i + 2]
+                               + 32 * q[i + 3] + 7 * q[i + 4])
+    return total
+
+
+def a_mm3(volumen_m3):
+    return volumen_m3 / 1e6
+
+
+if __name__ == "__main__":
+    caudal = leer_caudal(RUTA_CAUDAL)
+    q = [caudal[t] for t in range(T_INICIO, T_FIN + 1)]   # 13 nodos
+    print(f"Nodos: {len(q)} | h = {H_SEG:.0f} s")
+
+    v_trap = trapecio_compuesto(q, H_SEG)
+    v_s13 = simpson_13_bloques(q, H_SEG)
+    v_s38 = simpson_38_bloques(q, H_SEG)
+    v_nc4 = newton_cotes_n4_bloques(q, H_SEG)
+
+    print(f"\nP4.1 Trapecio (12 tramos):          {v_trap:,.4f} m3 = {a_mm3(v_trap):.4f} Mm3")
+    print(f"P4.2 Simpson 1/3 (6 bloques de 2):  {v_s13:,.4f} m3 = {a_mm3(v_s13):.4f} Mm3")
