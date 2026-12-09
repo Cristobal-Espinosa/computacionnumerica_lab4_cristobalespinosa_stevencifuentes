@@ -13,7 +13,7 @@ def mm_a_m3(mm, area_m2):
     return mm / 1000.0 * area_m2
 
 
-if name == "main":
+if __name__ == "__main__":
     lluvia = leer_lluvia(RUTA_DATOS)
 
     # P(48) estimado con Newton (P1)
