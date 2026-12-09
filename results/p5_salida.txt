@@ -1,0 +1,10 @@
+﻿P5.1 - P(96) = 155.8000 mm = 0.1558 m
+       Volumen = 0.1558 m * 232000000 m2 = 36,145,600.0000 m3
+       Piscinas olimpicas = 36,145,600.0000 / 2500 = 14,458.2400
+
+P5.2 - P(24) = 54.6000, P(72) = 114.8000
+       Con P(48) estimado = 82.9100 mm -> 23 jun: 28.3100 mm ; 24 jun: 31.8900 mm
+       Con P(48) real = 82.4000 mm -> 23 jun: 27.8000 mm ; 24 jun: 32.4000 mm
+       Cambio al pasar de estimado a real: 23 jun -0.5100 mm ; 24 jun +0.5100 mm
+
+P5.3 - P(96) - P(0) = 155.8000 - 0.0000 = 155.8000 mm
