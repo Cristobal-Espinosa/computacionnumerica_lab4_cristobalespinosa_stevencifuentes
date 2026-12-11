@@ -63,3 +63,12 @@ if __name__ == "__main__":
 
     print(f"\nP4.1 Trapecio (12 tramos):          {v_trap:,.4f} m3 = {a_mm3(v_trap):.4f} Mm3")
     print(f"P4.2 Simpson 1/3 (6 bloques de 2):  {v_s13:,.4f} m3 = {a_mm3(v_s13):.4f} Mm3")
+    print(f"P4.3 Simpson 3/8 (4 bloques de 3):  {v_s38:,.4f} m3 = {a_mm3(v_s38):.4f} Mm3")
+    print(f"P4.4 Newton-Cotes n=4 (3 bloques):  {v_nc4:,.4f} m3 = {a_mm3(v_nc4):.4f} Mm3")
+    dias = T_FIN - T_INICIO
+    v_base = CAUDAL_BASE * dias * H_SEG
+    exceso = v_s13 - v_base
+    porcentaje = exceso / (CAPACIDAD_COLBUN_MM3 * 1e6) * 100
+    print(f"\nP4.5 Volumen base = {CAUDAL_BASE} m3/s * {dias} d * {H_SEG:.0f} s = {v_base:,.4f} m3 = {a_mm3(v_base):.4f} Mm3")
+    print(f"     Exceso = {a_mm3(v_s13):.4f} - {a_mm3(v_base):.4f} = {a_mm3(exceso):.4f} Mm3")
+    print(f"     Equivale a {porcentaje:.4f} % de la capacidad de Colbun ({CAPACIDAD_COLBUN_MM3:.0f} Mm3)")
