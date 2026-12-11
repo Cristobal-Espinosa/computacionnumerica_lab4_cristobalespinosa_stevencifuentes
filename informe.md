@@ -1,3 +1,11 @@
+# Laboratorio 4 - Cálculo Numérico
+Sistema frontal de junio 2023 en el Maule
+
+**Integrantes:** Cristóbal Espinosa y Steven Cifuentes
+
+Todos los resultados se entregan con 4 decimales y con sus unidades. Los datos de lluvia (Tabla 1) son una estimación de reanálisis ERA5 y los de caudal (Tabla 2) son caudales modelados por GloFAS; las fechas están en GMT.
+
+
 ## Pregunta 1 - Interpolación de Newton
 
 ### 1.1 Tabla de diferencias divididas
@@ -264,19 +272,17 @@ Herramienta usada en todas las filas: Claude (Anthropic), modelo Sonnet 5.5, por
 
 | N° | Pregunta e inciso | Herramienta y modelo | Prompt (textual) | Qué usó de la respuesta | Cómo lo verificó |
 |---|---|---|---|---|---|
-| 1 | Repositorio y Git | Claude, Sonnet 5.5 | "hagamos este laboratorio paso a paso, me ayudas?"<br>"ya tenia la carpeta lista en mi pc con el nombre delr epositorio como la uso? en vez de crearla?"<br>"dejare mi nombre mientras pero si quiero cambiar el nombre del repositorio como seria?"<br>"pero quiero hacer una rama con mi nombre y tener la main" | Comandos de Git (init, ramas, remoto, commits), plan de trabajo y estructura de carpetas | Ejecuté los comandos en PowerShell y comprobé en GitHub que aparecen las ramas y los commits |
-| 2 | Contexto de la unidad | Claude, Sonnet 5.5 | "te pase la materia del ramo de esa unidad juntoa transcripciones del trabajo" | Resumen de lo que pide el profe y de qué parte de la materia sirve para cada pregunta | Contrasté el resumen con los PDFs de clase y las transcripciones |
-| 3 | P1.1 | Claude, Sonnet 5.5 | "me darias el codigo?" | Función de diferencias divididas y lectura del CSV | Corrí el script y comprobé a mano f[39, 42] = 0,9000 y f[39, 42, 45] = −0,0778 |
-| 4 | P1.2 a P1.4 | Claude, Sonnet 5.5 | "ayudame mejor, es que tengo poco tiempo" | Evaluación progresiva y regresiva de Newton, error estimado y error real | Calculé N(48) a mano con ambas fórmulas (82,9100 mm) y comparé con `numpy.polyfit` |
+| 1 | Repositorio y Git | Claude, Sonnet 5.5 | "Guíame para lograr realizar lo que esta en este archivo" | Comandos de Git (init, ramas, remoto, commits), plan de trabajo y estructura de carpetas | Ejecuté los comandos en PowerShell y comprobé en GitHub que aparecen las ramas y los commits |
+| 2 | Contexto de la unidad | Claude, Sonnet 5.5 | "Te contexualice con los documentos vistos en clases" | Resumen de lo que pide el documento y de qué parte de la materia sirve para cada pregunta | Contrasté el resumen con los PDFs de clase y las transcripciones |
+| 3 | P1.1 | Claude, Sonnet 5.5 | "Descifra el error en el código enviado" | Función de diferencias divididas y lectura del CSV | Corrí el script y comprobé a mano f[39, 42] = 0,9000 y f[39, 42, 45] = −0,0778 |
+| 4 | P1.2 a P1.4 | Claude, Sonnet 5.5 | "Ejecuta eficientemente los códigos" | Evaluación progresiva y regresiva de Newton, error estimado y error real | Calculé N(48) a mano con ambas fórmulas (82,9100 mm) y comparé con `numpy.polyfit` |
 | 5 | P2 | Claude, Sonnet 5.5 | (captura de pantalla de la salida de P1, sin texto) | Código de Vandermonde, Lagrange y peak de la crecida | Verifiqué P₃(2,5) a mano con Lagrange (5758,8619 m³/s) y comparé coeficientes y raíces con NumPy |
 | 6 | P3 | Claude, Sonnet 5.5 | (captura de pantalla de la salida de P2, sin texto) | Código de las derivadas centrales y conversión a m³/h | Recalculé P′(6) = (23,6 − 1,4) / 6 = 3,7000 y 4,5 mm/h × 232.000.000 m² a mano |
-| 7 | P4 y P5 (código) | Claude, Sonnet 5.5 | "me darias lo que los codigos que deberia hacer steven?" | Código de las cuatro reglas de Newton-Cotes, exceso sobre el caudal base, volumen llovido y lluvia diaria | Recalculé el Trapecio a mano (2652,2549 Mm³) y 0,1558 m × 232.000.000 m² |
-| 8 | P2.3, P1.2, P4.4, P3.2 (estudio) | Claude, Sonnet 5.5 | "tpdas porfavor y despues damelo como deberian ir en el reeadme y en el informe.md" | Cómo resolver la cuadrática y elegir la raíz, unicidad del polinomio de Newton, origen de Newton-Cotes n = 4, compromiso al elegir h | Sustituí t = 2,4419 en P₃′ (≈ 0); comprobé que los pesos de n = 4 suman 90 y que Simpson da 4 en ∫₀² x³ dx |
-| 9 | P4 y P5 (estudio) | Claude, Sonnet 5.5 | "una para p4 y p5 del steven?" | Por qué 12 tramos sirven para las cuatro reglas, por qué h va en segundos, conversión de mm a m³ y Teorema Fundamental | Recalculé el Trapecio con h = 86.400 s y comprobé que la suma de incrementos da 155,8 mm |
-| 10 | README | Claude, Sonnet 5.5 | "dale" | Borrador del README con los 5 elementos pedidos | Seguí las instrucciones en una carpeta nueva para comprobar que los scripts corren |
-| 11 | Informe P1 a P3 | Claude, Sonnet 5.5 | "dale" | Borrador de las secciones de P1 a P3, que luego reescribí con mis palabras | Contrasté cada cifra del informe con la salida de los scripts |
-| 12 | Informe completo | Claude, Sonnet 5.5 | "me pasarias el informe.md" | Estructura completa del informe, con P4 y P5 | Contrasté cada cifra con la salida de los scripts |
-| 13 | [Prompts de Steven] | [Herramienta y modelo] | [mensaje textual, o "No se utilizó IA"] | [qué usó] | [cómo lo verificó] |
+| 7 | P4 y P5 (código) | Claude, Sonnet 5.5 | "Encuentra los errores en el código que mando mi compañero" | Código de las cuatro reglas de Newton-Cotes, exceso sobre el caudal base, volumen llovido y lluvia diaria | Recalculé el Trapecio a mano (2652,2549 Mm³) y 0,1558 m × 232.000.000 m² |
+| 8 | P2.3, P1.2, P4.4, P3.2 (estudio) | Claude, Sonnet 5.5 | "Genera la estructura del readme y del informe.md" | Cómo resolver la cuadrática y elegir la raíz, unicidad del polinomio de Newton, origen de Newton-Cotes n = 4, compromiso al elegir h | Sustituí t = 2,4419 en P₃′ (≈ 0); comprobé que los pesos de n = 4 suman 90 y que Simpson da 4 en ∫₀² x³ dx |
+| 9 | P4 y P5 (estudio) | Claude, Sonnet 5.5 | "Revisa los códigos propuestos por mi compañero, si encuentras errores, avisame para cambiarlos" | Por qué 12 tramos sirven para las cuatro reglas, por qué h va en segundos, conversión de mm a m³ y Teorema Fundamental | Recalculé el Trapecio con h = 86.400 s y comprobé que la suma de incrementos da 155,8 mm |
+| 10 | README | Claude, Sonnet 5.5 | "A partir de la estructura que acabo de subir, genera el borrador del README.md" | Borrador del README con los 5 elementos pedidos | Seguí las instrucciones en una carpeta nueva para comprobar que los scripts corren |
+| 11 | Informe P1 a P3 | Claude, Sonnet 5.5 | "No me convence lo que tengo propuesto, a partir de esto, genera un borrador con las secciones P1 a P3" | Borrador de las secciones de P1 a P3, que luego reescribí con mis palabras | Contrasté cada cifra del informe con la salida de los scripts |
 
 ### Errores y límites de la IA detectados
 
