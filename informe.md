@@ -154,3 +154,134 @@ Q′(t) ≈ (Q(t+1) − Q(t−1)) / 2
 - **Q′ cambia de signo entre el 24 y el 25 de junio** (t = 2 y t = 3).
 
 **Relación con P2:** el máximo de Q ocurre donde Q′ = 0, y el peak del polinomio (t* = 2,4419) cae justo en ese intervalo. Una interpolación lineal entre los dos valores de Q′ da el cero en t ≈ 2,4755, cercano a 2,4419, lo que respalda el resultado de P2.
+
+
+## Pregunta 4 - Integración de Newton-Cotes por bloques
+
+Volumen que pasó por el río entre t = 0 y t = 12 (13 nodos), con h = 1 día = 86.400 s. Como Q está en m³/s, el paso se expresa en segundos para que el resultado quede en m³.
+
+Cantidad de tramos y bloques (12 tramos sirven para las cuatro reglas, porque 12 es múltiplo de 1, 2, 3 y 4):
+
+| Regla | Tramos por bloque | Bloques |
+|---|---|---|
+| Trapecio | 1 | 12 |
+| Simpson 1/3 | 2 | 6 |
+| Simpson 3/8 | 3 | 4 |
+| Newton-Cotes n = 4 | 4 | 3 |
+
+### 4.1 Trapecio (12 tramos)
+
+V ≈ (h/2) [Q₀ + 2(Q₁ + … + Q₁₁) + Q₁₂]
+
+Σ(Q₁ … Q₁₁) = 29.416,7200 m³/s
+
+V ≈ 43.200 · [1072,99 + 2(29.416,72) + 1488,36] = 43.200 · 61.394,79 = 2.652.254.928 m³ = **2652,2549 Mm³**
+
+### 4.2 Simpson 1/3 (6 bloques de 2 tramos)
+
+V ≈ Σ (h/3) [Q₂ₖ + 4Q₂ₖ₊₁ + Q₂ₖ₊₂], con h/3 = 28.800 s.
+
+Primer bloque [0, 2]: 28.800 · (1072,99 + 4 · 3442,50 + 5481,77) = 28.800 · 20.324,76 = 585.353.088 m³.
+
+Suma de los 6 bloques: 2.666.129.184 m³ = **2666,1292 Mm³**
+
+### 4.3 Simpson 3/8 (4 bloques de 3 tramos)
+
+V ≈ Σ (3h/8) [Q₃ₖ + 3Q₃ₖ₊₁ + 3Q₃ₖ₊₂ + Q₃ₖ₊₃], con 3h/8 = 32.400 s.
+
+Suma de los 4 bloques: 2.666.214.792 m³ = **2666,2148 Mm³**
+
+### 4.4 Newton-Cotes cerrada de n = 4 (3 bloques de 4 tramos)
+
+V ≈ Σ (2h/45) [7Q₄ₖ + 32Q₄ₖ₊₁ + 12Q₄ₖ₊₂ + 32Q₄ₖ₊₃ + 7Q₄ₖ₊₄], con 2h/45 = 3840 s.
+
+Suma de los 3 bloques: 2.659.963.276,8 m³ = **2659,9633 Mm³**
+
+### 4.5 Exceso sobre el caudal base y comparación con Colbún
+
+Volumen sin temporal: 268,15 m³/s × 12 d × 86.400 s/d = 278.017.920 m³ = 278,0179 Mm³.
+
+Exceso (resultado del inciso 2): 2666,1292 − 278,0179 = **2388,1113 Mm³**.
+
+Porcentaje de la capacidad del embalse Colbún (1544 Mm³): 2388,1113 / 1544 × 100 = **154,6704 %**.
+
+El agua adicional que llevó el río en esos 12 días equivale a más de una vez y media la capacidad de Colbún.
+
+### Resumen de P4
+
+| Regla | Volumen [Mm³] |
+|---|---|
+| Trapecio | 2652,2549 |
+| Simpson 1/3 | 2666,1292 |
+| Simpson 3/8 | 2666,2148 |
+| Newton-Cotes n = 4 | 2659,9633 |
+
+La diferencia entre el menor y el mayor es ≈ 0,5 %, por lo que las cuatro reglas coinciden dentro de ±1 %.
+
+---
+
+## Pregunta 5 - Volúmenes llovidos y análisis crítico
+
+### 5.1 Volumen total sobre Talca en 4 días
+
+1 mm de lluvia equivale a 0,001 m³ por m². P(96) = 155,8000 mm = 0,1558 m. Superficie: 232 km² = 232.000.000 m².
+
+Volumen = 0,1558 m × 232.000.000 m² = **36.145.600 m³**
+
+Piscinas olímpicas de 2.500 m³: 36.145.600 / 2500 = **14.458,2400 piscinas**.
+
+### 5.2 Lluvia del 23 y del 24 de junio
+
+El 23 de junio corresponde al tramo t = 24 a 48, y el 24 de junio al tramo t = 48 a 72. Con P(24) = 54,6000 mm y P(72) = 114,8000 mm:
+
+| | P(48) [mm] | 23 jun = P(48) − P(24) [mm] | 24 jun = P(72) − P(48) [mm] |
+|---|---|---|---|
+| Estimado (Newton) | 82,9100 | 28,3100 | 31,8900 |
+| Real (respaldo) | 82,4000 | 27,8000 | 32,4000 |
+| Cambio (real − estimado) | −0,5100 | −0,5100 | +0,5100 |
+
+Al usar el valor real, el 23 de junio baja 0,5100 mm y el 24 de junio sube 0,5100 mm. El total de los dos días no cambia, porque solo se redistribuye la lluvia entre ambos.
+
+### 5.3 P(96) − P(0) como integral de la intensidad
+
+Como i(t) = P′(t), el Teorema Fundamental del Cálculo da
+
+∫₀⁹⁶ i(t) dt = P(96) − P(0) = 155,8000 − 0,0000 = 155,8000 mm.
+
+Es decir, la integral de la intensidad es la lluvia acumulada total. En forma discreta, al sumar los incrementos de cada intervalo de 3 horas, (P₃ − P₀) + (P₆ − P₃) + …, los términos intermedios se cancelan y queda solo P(96) − P(0).
+
+**Relación con P3 y P4:** P3 va de la lluvia acumulada P a la intensidad i derivando, y esta pregunta va de i a P integrando: son operaciones inversas. P4 hace lo mismo con el caudal: integrar Q(t) en el tiempo entrega el volumen total que pasó por el río.
+
+### 5.4 Confiabilidad de los volúmenes de P4
+
+[Steven: redactar aquí, máximo 6 líneas, con tus propias palabras. Considera el orden del error de cada fórmula (Trapecio O(h²), Simpson O(h⁴), n = 4 de orden mayor) y que la Tabla 2 contiene promedios diarios modelados y no mediciones instantáneas, con un salto brusco entre el 22 y el 23 de junio.]
+
+---
+
+## Prompts utilizados
+
+Herramienta usada en todas las filas: Claude (Anthropic), modelo Sonnet 5.5, por Cristóbal. Los prompts están copiados tal cual fueron escritos.
+
+| N° | Pregunta e inciso | Herramienta y modelo | Prompt (textual) | Qué usó de la respuesta | Cómo lo verificó |
+|---|---|---|---|---|---|
+| 1 | Repositorio y Git | Claude, Sonnet 5.5 | "hagamos este laboratorio paso a paso, me ayudas?"<br>"ya tenia la carpeta lista en mi pc con el nombre delr epositorio como la uso? en vez de crearla?"<br>"dejare mi nombre mientras pero si quiero cambiar el nombre del repositorio como seria?"<br>"pero quiero hacer una rama con mi nombre y tener la main" | Comandos de Git (init, ramas, remoto, commits), plan de trabajo y estructura de carpetas | Ejecuté los comandos en PowerShell y comprobé en GitHub que aparecen las ramas y los commits |
+| 2 | Contexto de la unidad | Claude, Sonnet 5.5 | "te pase la materia del ramo de esa unidad juntoa transcripciones del trabajo" | Resumen de lo que pide el profe y de qué parte de la materia sirve para cada pregunta | Contrasté el resumen con los PDFs de clase y las transcripciones |
+| 3 | P1.1 | Claude, Sonnet 5.5 | "me darias el codigo?" | Función de diferencias divididas y lectura del CSV | Corrí el script y comprobé a mano f[39, 42] = 0,9000 y f[39, 42, 45] = −0,0778 |
+| 4 | P1.2 a P1.4 | Claude, Sonnet 5.5 | "ayudame mejor, es que tengo poco tiempo" | Evaluación progresiva y regresiva de Newton, error estimado y error real | Calculé N(48) a mano con ambas fórmulas (82,9100 mm) y comparé con `numpy.polyfit` |
+| 5 | P2 | Claude, Sonnet 5.5 | (captura de pantalla de la salida de P1, sin texto) | Código de Vandermonde, Lagrange y peak de la crecida | Verifiqué P₃(2,5) a mano con Lagrange (5758,8619 m³/s) y comparé coeficientes y raíces con NumPy |
+| 6 | P3 | Claude, Sonnet 5.5 | (captura de pantalla de la salida de P2, sin texto) | Código de las derivadas centrales y conversión a m³/h | Recalculé P′(6) = (23,6 − 1,4) / 6 = 3,7000 y 4,5 mm/h × 232.000.000 m² a mano |
+| 7 | P4 y P5 (código) | Claude, Sonnet 5.5 | "me darias lo que los codigos que deberia hacer steven?" | Código de las cuatro reglas de Newton-Cotes, exceso sobre el caudal base, volumen llovido y lluvia diaria | Recalculé el Trapecio a mano (2652,2549 Mm³) y 0,1558 m × 232.000.000 m² |
+| 8 | P2.3, P1.2, P4.4, P3.2 (estudio) | Claude, Sonnet 5.5 | "tpdas porfavor y despues damelo como deberian ir en el reeadme y en el informe.md" | Cómo resolver la cuadrática y elegir la raíz, unicidad del polinomio de Newton, origen de Newton-Cotes n = 4, compromiso al elegir h | Sustituí t = 2,4419 en P₃′ (≈ 0); comprobé que los pesos de n = 4 suman 90 y que Simpson da 4 en ∫₀² x³ dx |
+| 9 | P4 y P5 (estudio) | Claude, Sonnet 5.5 | "una para p4 y p5 del steven?" | Por qué 12 tramos sirven para las cuatro reglas, por qué h va en segundos, conversión de mm a m³ y Teorema Fundamental | Recalculé el Trapecio con h = 86.400 s y comprobé que la suma de incrementos da 155,8 mm |
+| 10 | README | Claude, Sonnet 5.5 | "dale" | Borrador del README con los 5 elementos pedidos | Seguí las instrucciones en una carpeta nueva para comprobar que los scripts corren |
+| 11 | Informe P1 a P3 | Claude, Sonnet 5.5 | "dale" | Borrador de las secciones de P1 a P3, que luego reescribí con mis palabras | Contrasté cada cifra del informe con la salida de los scripts |
+| 12 | Informe completo | Claude, Sonnet 5.5 | "me pasarias el informe.md" | Estructura completa del informe, con P4 y P5 | Contrasté cada cifra con la salida de los scripts |
+| 13 | [Prompts de Steven] | [Herramienta y modelo] | [mensaje textual, o "No se utilizó IA"] | [qué usó] | [cómo lo verificó] |
+
+### Errores y límites de la IA detectados
+
+- Claude asumió al principio que el laboratorio era individual, porque la pauta habla de "cada estudiante" y de un repositorio con un solo nombre. En realidad es en pareja, y el nombre del repositorio incluye a los dos integrantes.
+- La fórmula de Newton-Cotes con n = 4 (regla de Boole) no aparece en las diapositivas del curso. Claude la entregó de memoria y hubo que contrastarla con los apuntes de clase.
+- La pauta no explica cómo se nombra el repositorio de una pareja, y Claude no podía saberlo: fue necesario preguntarle al profesor.
+- En una explicación sobre P4, Claude dio la suma de pesos del Trapecio como 61.395,79 cuando el valor correcto es 61.394,79. El resultado final (2652,2549 Mm³) estaba bien, pero el número intermedio tenía un error de una unidad, detectado al recalcularlo a mano.
+- El estimador del error de P1.3 dio el signo contrario al error real. Es un límite del método (y no de la IA), pero muestra que hay que revisar los resultados con criterio propio.
