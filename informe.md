@@ -266,7 +266,10 @@ Aunque Simpson y Newton-Cotes ($n=4$) tienen menor orden de error teórico ($\ma
 
 ## Prompts utilizados
 
-Herramienta usada en todas las filas: Claude (Anthropic), modelo Sonnet 5.5, por Cristóbal. Los prompts están copiados tal cual fueron escritos.
+Herramienta usada en todas las filas: Claude (Anthropic), modelo Sonnet 5.5, por Cristóbal. 
+Steven: uso ocasional de Claude (Sonnet 5.5) para consultas de Git y apoyo en el código de P4 y P5 (no conservó los prompts exactos).
+
+Los prompts de Cristóbal están copiados tal cual fueron escritos, salvo el de la fila 12 (se corrigió la ortografía). En el caso de Steven, no se conservó el texto exacto de sus consultas.
 
 | N° | Pregunta e inciso | Herramienta y modelo | Prompt (textual) | Qué usó de la respuesta | Cómo lo verificó |
 |---|---|---|---|---|---|
