@@ -262,9 +262,17 @@ Es decir, la integral de la intensidad es la lluvia acumulada total. En forma di
 
 ### 5.4 Confiabilidad de los volúmenes de P4
 
-[Steven: redactar aquí, máximo 6 líneas, con tus propias palabras. Considera el orden del error de cada fórmula (Trapecio O(h²), Simpson O(h⁴), n = 4 de orden mayor) y que la Tabla 2 contiene promedios diarios modelados y no mediciones instantáneas, con un salto brusco entre el 22 y el 23 de junio.]
+Aunque las reglas de mayor orden (Simpson, n = 4) prometen teóricamente errores menores que el trapecio (O(h⁴) y O(h⁶) frente a O(h²)), esto exige que el caudal Q(t) varíe suavemente.
 
----
+El salto brusco entre el 22 y el 23 de junio (de 1.072,99 a 3.442,50 m³/s) con un paso grueso de h = 1 día rompe ese supuesto, por lo que aumentar el orden polinómico no garantiza mayor exactitud.
+
+En la práctica, las cuatro reglas apenas difieren en 13,96 Mm³ (≈ 0,5 %), demostrando que la elección del método numérico tiene un impacto marginal en el resultado.
+
+Sin embargo, esta mínima dispersión no mide el error real: todos los esquemas integran los mismos promedios diarios simulados por GloFAS, arrastrando el sesgo del modelo y perdiendo los picos intradiarios.
+
+Por ello, el volumen acumulado debe reportarse alrededor de 2,66 × 10³ Mm³, evitando la falsa precisión de cuatro decimales.
+
+En definitiva, cambiar de fórmula matemática no corrige la falta de resolución temporal ni la incertidumbre propia de los datos hidrológicos de origen.
 
 ## Prompts utilizados
 
@@ -283,6 +291,7 @@ Herramienta usada en todas las filas: Claude (Anthropic), modelo Sonnet 5.5, por
 | 9 | P4 y P5 (estudio) | Claude, Sonnet 5.5 | "Revisa los códigos propuestos por mi compañero, si encuentras errores, avisame para cambiarlos" | Por qué 12 tramos sirven para las cuatro reglas, por qué h va en segundos, conversión de mm a m³ y Teorema Fundamental | Recalculé el Trapecio con h = 86.400 s y comprobé que la suma de incrementos da 155,8 mm |
 | 10 | README | Claude, Sonnet 5.5 | "A partir de la estructura que acabo de subir, genera el borrador del README.md" | Borrador del README con los 5 elementos pedidos | Seguí las instrucciones en una carpeta nueva para comprobar que los scripts corren |
 | 11 | Informe P1 a P3 | Claude, Sonnet 5.5 | "No me convence lo que tengo propuesto, a partir de esto, genera un borrador con las secciones P1 a P3" | Borrador de las secciones de P1 a P3, que luego reescribí con mis palabras | Contrasté cada cifra del informe con la salida de los scripts |
+| 12 | P5.4 | Claude, Sonnet 5.5 | "Según los datos, interpreta y genera un vorrador de la respuesta" | Borrador de la interpretación sobre la confiabilidad de los volúmenes de P4, para reescribirlo con nuestras palabras | [Completar después de verificar] |
 
 ### Errores y límites de la IA detectados
 
