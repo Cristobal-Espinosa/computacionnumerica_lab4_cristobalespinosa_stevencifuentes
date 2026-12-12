@@ -1,7 +1,7 @@
 # Laboratorio 4 - Cálculo Numérico
 
 **Estudiantes:** Cristóbal Espinosa y Steven Cifuentes
-**Sección:** [SECCIÓN]
+**Sección:** S2
 **Curso:** Computación Numérica (INF-321), Universidad Católica del Maule
 
 ## Descripción
