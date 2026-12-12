@@ -262,17 +262,7 @@ Es decir, la integral de la intensidad es la lluvia acumulada total. En forma di
 
 ### 5.4 Confiabilidad de los volúmenes de P4
 
-Aunque las reglas de mayor orden (Simpson, n = 4) prometen teóricamente errores menores que el trapecio (O(h⁴) y O(h⁶) frente a O(h²)), esto exige que el caudal Q(t) varíe suavemente.
-
-El salto brusco entre el 22 y el 23 de junio (de 1.072,99 a 3.442,50 m³/s) con un paso grueso de h = 1 día rompe ese supuesto, por lo que aumentar el orden polinómico no garantiza mayor exactitud.
-
-En la práctica, las cuatro reglas apenas difieren en 13,96 Mm³ (≈ 0,5 %), demostrando que la elección del método numérico tiene un impacto marginal en el resultado.
-
-Sin embargo, esta mínima dispersión no mide el error real: todos los esquemas integran los mismos promedios diarios simulados por GloFAS, arrastrando el sesgo del modelo y perdiendo los picos intradiarios.
-
-Por ello, el volumen acumulado debe reportarse alrededor de 2,66 × 10³ Mm³, evitando la falsa precisión de cuatro decimales.
-
-En definitiva, cambiar de fórmula matemática no corrige la falta de resolución temporal ni la incertidumbre propia de los datos hidrológicos de origen.
+Aunque Simpson y Newton-Cotes ($n=4$) tienen menor orden de error teórico ($\mathcal{O}(h^4)$ y $\mathcal{O}(h^6)$) que el trapecio ($\mathcal{O}(h^2)$), suponer suavidad falla con el salto de $1.072,99$ a $3.442,50\text{ m}^3/\text{s}$ (22–23 jun) en un paso de $h=1\text{ día}$. En la práctica, las cuatro reglas difieren en solo $13,96\text{ Mm}^3$ ($\approx 0,5\%$), pero esa baja dispersión no captura el error real de integrar promedios diarios simulados por GloFAS ni los picos intradiarios. Por ello, reportar cerca de $2,66 \times 10^3\text{ Mm}^3$ evita la falsa precisión: cambiar la regla numérica no compensa la resolución diaria ni la incertidumbre del modelo hidrológico.
 
 ## Prompts utilizados
 
