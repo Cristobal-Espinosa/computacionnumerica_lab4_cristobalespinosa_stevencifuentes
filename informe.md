@@ -281,12 +281,10 @@ Herramienta usada en todas las filas: Claude (Anthropic), modelo Sonnet 5.5, por
 | 9 | P4 y P5 (estudio) | Claude, Sonnet 5.5 | "Revisa los códigos propuestos por mi compañero, si encuentras errores, avisame para cambiarlos" | Por qué 12 tramos sirven para las cuatro reglas, por qué h va en segundos, conversión de mm a m³ y Teorema Fundamental | Recalculé el Trapecio con h = 86.400 s y comprobé que la suma de incrementos da 155,8 mm |
 | 10 | README | Claude, Sonnet 5.5 | "A partir de la estructura que acabo de subir, genera el borrador del README.md" | Borrador del README con los 5 elementos pedidos | Seguí las instrucciones en una carpeta nueva para comprobar que los scripts corren |
 | 11 | Informe P1 a P3 | Claude, Sonnet 5.5 | "No me convence lo que tengo propuesto, a partir de esto, genera un borrador con las secciones P1 a P3" | Borrador de las secciones de P1 a P3, que luego reescribí con mis palabras | Contrasté cada cifra del informe con la salida de los scripts |
-| 12 | P5.4 | Claude, Sonnet 5.5 | "Según los datos, interpreta y genera un borrador de la respuesta" | Borrador de la interpretación sobre la confiabilidad de los volúmenes de P4, para reescribirlo con nuestras palabras | contrasté los argumentos con los 4 volúmenes calculados en P4 y los órdenes de error de cada regla |
+| 12 | P5.4 | Claude, Sonnet 5.5 | "Según los datos, interpreta y genera un borrador de la respuesta" | Borrador de la interpretación sobre la confiabilidad de los volúmenes de P4, para reescribirlo con nuestras palabras | Contrasté los argumentos con los 4 volúmenes calculados en P4 y los órdenes de error de cada regla |
 
 ### Errores y límites de la IA detectados
 
-- Claude asumió al principio que el laboratorio era individual, porque la pauta habla de "cada estudiante" y de un repositorio con un solo nombre. En realidad es en pareja, y el nombre del repositorio incluye a los dos integrantes.
 - La fórmula de Newton-Cotes con n = 4 (regla de Boole) no aparece en las diapositivas del curso. Claude la entregó de memoria y hubo que contrastarla con los apuntes de clase.
-- La pauta no explica cómo se nombra el repositorio de una pareja, y Claude no podía saberlo: fue necesario preguntarle al profesor.
 - En una explicación sobre P4, Claude dio la suma de pesos del Trapecio como 61.395,79 cuando el valor correcto es 61.394,79. El resultado final (2652,2549 Mm³) estaba bien, pero el número intermedio tenía un error de una unidad, detectado al recalcularlo a mano.
 - El estimador del error de P1.3 dio el signo contrario al error real. Es un límite del método (y no de la IA), pero muestra que hay que revisar los resultados con criterio propio.
