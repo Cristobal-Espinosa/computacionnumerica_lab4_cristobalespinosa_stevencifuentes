@@ -326,6 +326,5 @@ Los prompts de Cristóbal están copiados tal cual fueron escritos, salvo el de 
 
 ### Errores y límites de la IA detectados
 
-- La fórmula de Newton-Cotes con n = 4 (regla de Boole) no aparece en las diapositivas del curso. Claude la entregó de memoria y hubo que contrastarla con los apuntes de clase.
 - En una explicación sobre P4, Claude dio la suma de pesos del Trapecio como 61.395,79 cuando el valor correcto es 61.394,79. El resultado final (2652,2549 Mm³) estaba bien, pero el número intermedio tenía un error de una unidad, detectado al recalcularlo a mano.
 - El estimador del error de P1.3 dio el signo contrario al error real. Es un límite del método (y no de la IA), pero muestra que hay que revisar los resultados con criterio propio.
