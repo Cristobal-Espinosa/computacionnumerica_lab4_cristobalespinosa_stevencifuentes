@@ -13,7 +13,7 @@ Todos los resultados se entregan con 4 decimales y con sus unidades. Los datos d
 Nodos S = {39, 42, 45, 51, 54} (no equiespaciados). Se usa
 f[xᵢ,…,xᵢ₊ₖ] = (f[xᵢ₊₁,…,xᵢ₊ₖ] − f[xᵢ,…,xᵢ₊ₖ₋₁]) / (xᵢ₊ₖ − xᵢ), dividiendo por la distancia real entre extremos.
 
-| i | xᵢ [h] | f[xᵢ] [mm] | orden 1 | orden 2 | orden 3 | orden 4 |
+| i | xᵢ [h] | f[xᵢ] [mm] | orden 1 [mm/h] | orden 2 [mm/h²] | orden 3 [mm/h³] | orden 4 [mm/h⁴] |
 |---|--------|-----------|---------|---------|---------|---------|
 | 0 | 39 | 74,4000 | 0,9000 | −0,0778 | 0,0213 | −0,0024 |
 | 1 | 42 | 77,1000 | 0,4333 | 0,1778 | −0,0145 | |
@@ -34,6 +34,10 @@ N(48) = 96,8 − 12,4000 + 0,0667 − 0,7833 − 0,7733 = **82,9100 mm**
 **¿Cambia con la otra fórmula?** No. La fórmula progresiva da:
 74,4 + 0,9(9) − 0,0778(9)(6) + 0,0213(9)(6)(3) − 0,0024(9)(6)(3)(−3) = **82,9100 mm**.
 Los 5 nodos determinan un único polinomio de grado ≤ 4 (existencia y unicidad), así que ambas fórmulas son el mismo polinomio escrito de otra forma. Solo cambia el orden de los cálculos, y con ello el redondeo.
+
+Términos calculados con coeficientes sin redondear:
+- Regresiva: 96,8000 − 12,4000 + 0,0667 − 0,7833 − 0,7733 ≈ 82,9100 mm
+- Progresiva: 74,4000 + 8,1000 − 4,2000 + 3,4500 + 1,1600 = 82,9100 mm
 
 ### 1.3 Error estimado con el nodo t = 57
 
@@ -98,9 +102,21 @@ Por la fórmula cuadrática: t₁ = −0,7755 y t₂ = 2,4419.
 | Fecha y hora | 24 jun 2023, ≈ 10:36 (GMT) |
 | Q máx = P₃(t*) | **5764,2986 m³/s** |
 
+P₃(2,4419) = −329,9750(2,4419)³ + 824,8050(2,4419)² + 1874,6800(2,4419) + 1072,9900
+= −4804,6821 + 4918,2096 + 4577,7811 + 1072,9900 = 5764,2986 m³/s
+
 (0,4419 d × 24 h = 10,6 h.) La fuente da las fechas en GMT; en invierno Chile está en UTC−4, así que serían ≈ 06:36 hora local.
 
 ### 2.4 Grado 2 con S = {1, 2, 3}
+
+Con P₂(t) = at² + bt + c, al evaluar en t = 1, 2 y 3:
+
+a + b + c = 3442,50
+4a + 2b + c = 5481,77
+9a + 3b + c = 5210,95
+
+Restando ecuaciones consecutivas: 3a + b = 2039,27 y 5a + b = −270,82.
+Entonces a = −1155,0450; b = 5504,4050; c = −906,8600.
 
 P₂(t) = −1155,0450 t² + 5504,4050 t − 906,8600
 
@@ -163,6 +179,8 @@ Q′(t) ≈ (Q(t+1) − Q(t−1)) / 2
 
 **Relación con P2:** el máximo de Q ocurre donde Q′ = 0, y el peak del polinomio (t* = 2,4419) cae justo en ese intervalo. Una interpolación lineal entre los dos valores de Q′ da el cero en t ≈ 2,4755, cercano a 2,4419, lo que respalda el resultado de P2.
 
+Ejemplo: Q′(1) = (5481,77 − 1072,99) / 2 = 2204,3900 (m³/s)/día
+
 
 ## Pregunta 4 - Integración de Newton-Cotes por bloques
 
@@ -190,18 +208,33 @@ V ≈ 43.200 · [1072,99 + 2(29.416,72) + 1488,36] = 43.200 · 61.394,79 = 2.652
 V ≈ Σ (h/3) [Q₂ₖ + 4Q₂ₖ₊₁ + Q₂ₖ₊₂], con h/3 = 28.800 s.
 
 Primer bloque [0, 2]: 28.800 · (1072,99 + 4 · 3442,50 + 5481,77) = 28.800 · 20.324,76 = 585.353.088 m³.
+- [0,2]: 28.800 (1072,99 + 4·3442,50 + 5481,77) = 585.353.088 m³
+- [2,4]: 28.800 (5481,77 + 4·5210,95 + 3530,83) = 859.864.320 m³
+- [4,6]: 28.800 (3530,83 + 4·2414,46 + 1980,53) = 436.872.960 m³
+- [6,8]: 28.800 (1980,53 + 4·1658,59 + 1457,81) = 290.093.760 m³
+- [8,10]: 28.800 (1457,81 + 4·1329,45 + 1376,21) = 234.772.416 m³
+- [10,12]: 28.800 (1376,21 + 4·1533,62 + 1488,36) = 259.172.640 m³
 
 Suma de los 6 bloques: 2.666.129.184 m³ = **2666,1292 Mm³**
 
 ### 4.3 Simpson 3/8 (4 bloques de 3 tramos)
 
 V ≈ Σ (3h/8) [Q₃ₖ + 3Q₃ₖ₊₁ + 3Q₃ₖ₊₂ + Q₃ₖ₊₃], con 3h/8 = 32.400 s.
+- [0,3]: 32.400 (1072,99 + 3·3442,50 + 3·5481,77 + 5210,95) = 1.071.038.700 m³
+- [3,6]: 32.400 (5210,95 + 3·3530,83 + 3·2414,46 + 1980,53) = 810.886.140 m³
+- [6,9]: 32.400 (1980,53 + 3·1658,59 + 3·1457,81 + 1329,45) = 410.157.432 m³
+- [9,12]: 32.400 (1329,45 + 3·1376,21 + 3·1533,62 + 1488,36) = 374.132.520 m³
+
 
 Suma de los 4 bloques: 2.666.214.792 m³ = **2666,2148 Mm³**
 
 ### 4.4 Newton-Cotes cerrada de n = 4 (3 bloques de 4 tramos)
 
 V ≈ Σ (2h/45) [7Q₄ₖ + 32Q₄ₖ₊₁ + 12Q₄ₖ₊₂ + 32Q₄ₖ₊₃ + 7Q₄ₖ₊₄], con 2h/45 = 3840 s.
+- [0,4]: 3.840 (7·1072,99 + 32·3442,50 + 12·5481,77 + 32·5210,95 + 7·3530,83) = 1.439.686.579,2 m³
+- [4,8]: 3.840 (7·3530,83 + 32·2414,46 + 12·1980,53 + 32·1658,59 + 7·1457,81) = 725.853.849,6 m³
+- [8,12]: 3.840 (7·1457,81 + 32·1329,45 + 12·1376,21 + 32·1533,62 + 7·1488,36) = 494.422.848 m³
+
 
 Suma de los 3 bloques: 2.659.963.276,8 m³ = **2659,9633 Mm³**
 
@@ -262,7 +295,7 @@ Es decir, la integral de la intensidad es la lluvia acumulada total. En forma di
 
 ### 5.4 Confiabilidad de los volúmenes de P4
 
-Aunque Simpson y Newton-Cotes ($n=4$) tienen menor orden de error teórico ($\mathcal{O}(h^4)$ y $\mathcal{O}(h^6)$) que el trapecio ($\mathcal{O}(h^2)$), suponer suavidad falla con el salto de $1.072,99$ a $3.442,50\text{ m}^3/\text{s}$ (22–23 jun) en un paso de $h=1\text{ día}$. En la práctica, las cuatro reglas difieren en solo $13,96\text{ Mm}^3$ ($\approx 0,5\%$), pero esa baja dispersión no captura el error real de integrar promedios diarios simulados por GloFAS ni los picos intradiarios. Por ello, reportar cerca de $2,66 \times 10^3\text{ Mm}^3$ evita la falsa precisión: cambiar la regla numérica no compensa la resolución diaria ni la incertidumbre del modelo hidrológico.
+Aunque Simpson y Newton-Cotes ($n=4$) tienen mayor orden de precisión ($\mathcal{O}(h^4)$ y $\mathcal{O}(h^6)$) que el trapecio ($\mathcal{O}(h^2)$), suponer suavidad falla con el salto de $1.072,99$ a $3.442,50\text{ m}^3/\text{s}$ (22–23 jun) en un paso de $h=1\text{ día}$. En la práctica, las cuatro reglas difieren en solo $13,96\text{ Mm}^3$ ($\approx 0,5\%$), pero esa baja dispersión no captura el error real de integrar promedios diarios simulados por GloFAS ni los picos intradiarios. Por ello, reportar cerca de $2,66 \times 10^3\text{ Mm}^3$ evita la falsa precisión: cambiar la regla numérica no compensa la resolución diaria ni la incertidumbre del modelo hidrológico.
 
 ## Prompts utilizados
 
@@ -279,12 +312,16 @@ Los prompts de Cristóbal están copiados tal cual fueron escritos, salvo el de 
 | 4 | P1.2 a P1.4 | Claude, Sonnet 5.5 | "Ejecuta eficientemente los códigos" | Evaluación progresiva y regresiva de Newton, error estimado y error real | Calculé N(48) a mano con ambas fórmulas (82,9100 mm) y comparé con `numpy.polyfit` |
 | 5 | P2 | Claude, Sonnet 5.5 | "Segun esta captura de pantalla, verifica errores, y verifica resultados (captura de pantalla de la salida de P1, sin texto)" | Código de Vandermonde, Lagrange y peak de la crecida | Verifiqué P₃(2,5) a mano con Lagrange (5758,8619 m³/s) y comparé coeficientes y raíces con NumPy |
 | 6 | P3 | Claude, Sonnet 5.5 | "Segun esta captura de pantalla, verifica errores, y verifica resultados (captura de pantalla de la salida de P2, sin texto)" | Código de las derivadas centrales y conversión a m³/h | Recalculé P′(6) = (23,6 − 1,4) / 6 = 3,7000 y 4,5 mm/h × 232.000.000 m² a mano |
-| 7 | P4 y P5 (código) | Claude, Sonnet 5.5 | "Encuentra los errores en el código que mando mi compañero" | Código de las cuatro reglas de Newton-Cotes, exceso sobre el caudal base, volumen llovido y lluvia diaria | Recalculé el Trapecio a mano (2652,2549 Mm³) y 0,1558 m × 232.000.000 m² |
+| 7 | P4 y P5 (código) | Claude, Sonnet 5.5 | "Encuentra los errores en el código que mando mi compañero (Steven)" | Código de las cuatro reglas de Newton-Cotes, exceso sobre el caudal base, volumen llovido y lluvia diaria | Recalculé el Trapecio a mano (2652,2549 Mm³) y 0,1558 m × 232.000.000 m² |
 | 8 | P2.3, P1.2, P4.4, P3.2 (estudio) | Claude, Sonnet 5.5 | "Explícame brevemente cuatro dudas de Cálculo Numérico: (1) cómo resolver la cuadrática de $P_3'(t)=0$ y elegir la raíz con sentido físico, (2) por qué el polinomio de Newton es único al elegir forma progresiva o regresiva, (3) de dónde salen los pesos de Newton-Cotes cerrada $n=4$, y (4) qué compromiso hay al elegir el paso $h$ en diferenciación numérica." | Cómo resolver la cuadrática y elegir la raíz, unicidad del polinomio de Newton, origen de Newton-Cotes n = 4, compromiso al elegir h | Sustituí t = 2,4419 en P₃′ (≈ 0); comprobé que los pesos de n = 4 suman 90 y que Simpson da 4 en ∫₀² x³ dx |
-| 9 | P4 y P5 (estudio) | Claude, Sonnet 5.5 | "Revisa los códigos propuestos por mi compañero, si encuentras errores, avisame para cambiarlos" | Por qué 12 tramos sirven para las cuatro reglas, por qué h va en segundos, conversión de mm a m³ y Teorema Fundamental | Recalculé el Trapecio con h = 86.400 s y comprobé que la suma de incrementos da 155,8 mm |
+| 9 | P4 y P5 (estudio) | Claude, Sonnet 5.5 | "Revisa los códigos propuestos por mi compañero (Steven), si encuentras errores, avisame para cambiarlos" | Por qué 12 tramos sirven para las cuatro reglas, por qué h va en segundos, conversión de mm a m³ y Teorema Fundamental | Recalculé el Trapecio con h = 86.400 s y comprobé que la suma de incrementos da 155,8 mm |
 | 10 | README | Claude, Sonnet 5.5 | "A partir de la estructura que acabo de subir, genera el borrador del README.md" | Borrador del README con los 5 elementos pedidos | Seguí las instrucciones en una carpeta nueva para comprobar que los scripts corren |
 | 11 | Informe P1 a P3 | Claude, Sonnet 5.5 | "No me convence lo que tengo propuesto, a partir de esto, genera un borrador con las secciones P1 a P3" | Borrador de las secciones de P1 a P3, que luego reescribí con mis palabras | Contrasté cada cifra del informe con la salida de los scripts |
 | 12 | P5.4 | Claude, Sonnet 5.5 | "Según los datos, interpreta y genera un borrador de la respuesta" | Borrador de la interpretación sobre la confiabilidad de los volúmenes de P4, para reescribirlo con nuestras palabras | Contrasté los argumentos con los 4 volúmenes calculados en P4 y los órdenes de error de cada regla |
+| 13 | Git (ramas y `main`) | Claude, Sonnet 5.5 (Steven) | Consulta sobre cómo traer los cambios de `main` a su rama y subir avances en Git | Comandos de Git para actualizar ramas y enviar cambios al repositorio remoto | Ejecutó los comandos en terminal/PowerShell y revisó el estado de la rama y los commits |
+| 14 | P4 (`p4_integracion.py`) | Claude, Sonnet 5.5 (Steven) | Consulta sobre fórmulas por bloques de Trapecio, Simpson 1/3, Simpson 3/8 y Newton-Cotes n=4 con h = 86.400 s, más exceso sobre caudal base de 268,15 m³/s y porcentaje de Colbún de 1544 Mm³ | Estructura de las funciones por bloques, conversión de m³ a Mm³ y cálculo del exceso sobre el caudal base | Contrastó los valores de integración (como Trapecio = 2652,2549 Mm³ y Simpson 1/3 = 2666,1292 Mm³) y el exceso (2388,1113 Mm³) a mano y con la salida del script |
+| 15 | P5 (`p5_volumenes.py`) | Claude, Sonnet 5.5 (Steven) | Consulta sobre conversión de lluvia en mm a volumen en m³ sobre 232 km², piscinas olímpicas de 2500 m³ y lluvia diaria para el 23 y 24 de junio comparando P(48) estimado vs. 82,4 mm real | Función para pasar de mm a m³, cálculo de piscinas olímpicas y diferencias entre acumulados diarios | Verificó a mano 0,1558 m × 232.000.000 m² = 36.145.600 m³, 14.458,2400 piscinas y la diferencia de ±0,5100 mm entre ambos días |
+| 16 | Verificación P1 y P2 | Claude, Sonnet 5.5 | "Se podria verificar con Numpy?" | Script `verificacion_numpy.py` y ajustes en las secciones de IA | Lo ejecuté y sus resultados coinciden con los de mis scripts |
 
 ### Errores y límites de la IA detectados
 
