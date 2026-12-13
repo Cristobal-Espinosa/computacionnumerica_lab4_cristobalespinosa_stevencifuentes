@@ -43,7 +43,10 @@ Términos calculados con coeficientes sin redondear:
 
 ### 1.3 Error estimado con el nodo t = 57
 
-Con el nodo extra (6 nodos), f[x₀,…,x₅] = 1,7147×10⁻⁴mm/h⁵. El término del error es:
+Con el nodo extra (6 nodos), f[x₀,…,x₅] = 1,7147×10⁻⁴mm/h⁵. 
+f[x₀,…,x₅] = (f[x₁,…,x₅] − f[x₀,…,x₄]) / (x₅ − x₀) = (0,00069959 − (−0,00238683)) / (57 − 39) = 1,7147×10⁻⁴ mm/h⁵
+
+El término del error es:
 
 E ≈ f[x₀,…,x₅](t−x₀)(t−x₁)(t−x₂)(t−x₃)(t−x₄) = 1,7147×10⁻⁴ · (9)(6)(3)(−3)(−6) = **+0,5000 mm**
 
@@ -75,8 +78,18 @@ P₃(t) = a₃t³ + a₂t² + a₁t + a₀, con filas [t³, t², t, 1]:
 | 8 | 4 | 2 | 1 | | 5481,7700 |
 | 27 | 9 | 3 | 1 | | 5210,9500 |
 
-Resuelto por eliminación gaussiana con pivoteo parcial:
-**P₃(t) = −329,9750 t³ + 824,8050 t² + 1874,6800 t + 1072,9900** [m³/s]
+De la primera fila, a₀ = 1072,99. Restándolo en las demás:
+
+- (E1) a₃ + a₂ + a₁ = 2369,51
+- (E2) 8a₃ + 4a₂ + 2a₁ = 4408,78
+- (E3) 27a₃ + 9a₂ + 3a₁ = 4137,96
+
+Eliminando a₁:
+
+- (E4) = E2 − 2·E1: 6a₃ + 2a₂ = −330,24
+- (E5) = E3 − 3·E1: 24a₃ + 6a₂ = −2970,57
+
+E5 − 3·E4: 6a₃ = −1979,85, así que a₃ = −329,9750; luego a₂ = 824,8050 y a₁ = 1874,6800. El código lo resuelve con eliminación gaussiana con pivoteo parcial.
 
 El polinomio P₃(t) aproxima la evolución del caudal del río Maule en el intervalo t ∈ [0, 3] días (22 al 25 de junio de 2023), donde el coeficiente independiente a₀ = 1072,9900 m³/s corresponde al caudal inicial en t = 0; es válido únicamente dentro de ese rango de interpolación y no conviene extrapolarlo fuera de él.
 
@@ -95,11 +108,16 @@ Con Vandermonde también da 5758,8619 m³/s: ambas formas coinciden, como corres
 
 P₃′(t) = −989,9250 t² + 1649,6100 t + 1874,6800 = 0
 
+t = [−1649,61 ± √(1649,61² − 4·(−989,925)·1874,68)] / (2·(−989,925))
+  = (−1649,61 ± 3185,0249) / (−1979,85)
+
+t₁ = −0,7755 d y t₂ = 2,4419 d
+
 Por la fórmula cuadrática: t₁ = −0,7755 y t₂ = 2,4419.
 
 **Raíz elegida: t₂ = 2,4419 d**, porque:
 - cae dentro del rango de datos [0, 3] (t₁ es anterior al inicio del evento);
-- es un máximo, ya que P₃″(t₂) < 0 (la otra raíz es un mínimo local);
+- es un máximo, ya que P₃″(t) = −1979,85t + 1649,61 y P₃″(2,4419) ≈ −3184,99 < 0;
 - el resultado tiene sentido hidrológico.
 
 | Resultado | Valor |
