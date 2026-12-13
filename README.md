@@ -30,6 +30,7 @@ computacionnumerica_lab4_cristobalespinosa_stevencifuentes/
 │   ├── p1_newton.py
 │   ├── p2_vandermonde_lagrange.py
 │   ├── p3_derivacion.py
+│   ├── p4_integracion.py
 │   ├── p5_volumenes.py
 │   └── verificacion_numpy.py
 └── results/
