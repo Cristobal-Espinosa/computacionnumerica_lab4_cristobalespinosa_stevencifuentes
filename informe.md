@@ -41,7 +41,7 @@ Términos calculados con coeficientes sin redondear:
 
 ### 1.3 Error estimado con el nodo t = 57
 
-Con el nodo extra (6 nodos), f[x₀,…,x₅] = 1,7147×10⁻⁴. El término del error es:
+Con el nodo extra (6 nodos), f[x₀,…,x₅] = 1,7147×10⁻⁴mm/h⁵. El término del error es:
 
 E ≈ f[x₀,…,x₅](t−x₀)(t−x₁)(t−x₂)(t−x₃)(t−x₄) = 1,7147×10⁻⁴ · (9)(6)(3)(−3)(−6) = **+0,5000 mm**
 
@@ -112,7 +112,9 @@ P₃(2,4419) = −329,9750(2,4419)³ + 824,8050(2,4419)² + 1874,6800(2,4419) + 
 Con P₂(t) = at² + bt + c, al evaluar en t = 1, 2 y 3:
 
 a + b + c = 3442,50
+
 4a + 2b + c = 5481,77
+
 9a + 3b + c = 5210,95
 
 Restando ecuaciones consecutivas: 3a + b = 2039,27 y 5a + b = −270,82.
@@ -207,7 +209,6 @@ V ≈ 43.200 · [1072,99 + 2(29.416,72) + 1488,36] = 43.200 · 61.394,79 = 2.652
 
 V ≈ Σ (h/3) [Q₂ₖ + 4Q₂ₖ₊₁ + Q₂ₖ₊₂], con h/3 = 28.800 s.
 
-Primer bloque [0, 2]: 28.800 · (1072,99 + 4 · 3442,50 + 5481,77) = 28.800 · 20.324,76 = 585.353.088 m³.
 - [0,2]: 28.800 (1072,99 + 4·3442,50 + 5481,77) = 585.353.088 m³
 - [2,4]: 28.800 (5481,77 + 4·5210,95 + 3530,83) = 859.864.320 m³
 - [4,6]: 28.800 (3530,83 + 4·2414,46 + 1980,53) = 436.872.960 m³
@@ -295,7 +296,7 @@ Es decir, la integral de la intensidad es la lluvia acumulada total. En forma di
 
 ### 5.4 Confiabilidad de los volúmenes de P4
 
-Aunque Simpson y Newton-Cotes ($n=4$) tienen mayor orden de precisión ($\mathcal{O}(h^4)$ y $\mathcal{O}(h^6)$) que el trapecio ($\mathcal{O}(h^2)$), suponer suavidad falla con el salto de $1.072,99$ a $3.442,50\text{ m}^3/\text{s}$ (22–23 jun) en un paso de $h=1\text{ día}$. En la práctica, las cuatro reglas difieren en solo $13,96\text{ Mm}^3$ ($\approx 0,5\%$), pero esa baja dispersión no captura el error real de integrar promedios diarios simulados por GloFAS ni los picos intradiarios. Por ello, reportar cerca de $2,66 \times 10^3\text{ Mm}^3$ evita la falsa precisión: cambiar la regla numérica no compensa la resolución diaria ni la incertidumbre del modelo hidrológico.
+Elegimos Simpson 1/3 (2666,1292 Mm³): su error es O(h⁴), mejor que el O(h²) del trapecio, y sus parábolas en bloques de 2 días suponen menos suavidad que n = 4, algo importante porque el caudal salta de 1072,99 a 3442,50 m³/s en un día. Las cuatro reglas difieren solo 0,5%, pero usan promedios diarios modelados, así que el volumen real tiene más incertidumbre que esa diferencia.
 
 ## Prompts utilizados
 
@@ -318,9 +319,9 @@ Los prompts de Cristóbal están copiados tal cual fueron escritos, salvo el de 
 | 10 | README | Claude, Sonnet 5.5 | "A partir de la estructura que acabo de subir, genera el borrador del README.md" | Borrador del README con los 5 elementos pedidos | Seguí las instrucciones en una carpeta nueva para comprobar que los scripts corren |
 | 11 | Informe P1 a P3 | Claude, Sonnet 5.5 | "No me convence lo que tengo propuesto, a partir de esto, genera un borrador con las secciones P1 a P3" | Borrador de las secciones de P1 a P3, que luego reescribí con mis palabras | Contrasté cada cifra del informe con la salida de los scripts |
 | 12 | P5.4 | Claude, Sonnet 5.5 | "Según los datos, interpreta y genera un borrador de la respuesta" | Borrador de la interpretación sobre la confiabilidad de los volúmenes de P4, para reescribirlo con nuestras palabras | Contrasté los argumentos con los 4 volúmenes calculados en P4 y los órdenes de error de cada regla |
-| 13 | Git (ramas y `main`) | Claude, Sonnet 5.5 (Steven) | Consulta sobre cómo traer los cambios de `main` a su rama y subir avances en Git | Comandos de Git para actualizar ramas y enviar cambios al repositorio remoto | Ejecutó los comandos en terminal/PowerShell y revisó el estado de la rama y los commits |
-| 14 | P4 (`p4_integracion.py`) | Claude, Sonnet 5.5 (Steven) | Consulta sobre fórmulas por bloques de Trapecio, Simpson 1/3, Simpson 3/8 y Newton-Cotes n=4 con h = 86.400 s, más exceso sobre caudal base de 268,15 m³/s y porcentaje de Colbún de 1544 Mm³ | Estructura de las funciones por bloques, conversión de m³ a Mm³ y cálculo del exceso sobre el caudal base | Contrastó los valores de integración (como Trapecio = 2652,2549 Mm³ y Simpson 1/3 = 2666,1292 Mm³) y el exceso (2388,1113 Mm³) a mano y con la salida del script |
-| 15 | P5 (`p5_volumenes.py`) | Claude, Sonnet 5.5 (Steven) | Consulta sobre conversión de lluvia en mm a volumen en m³ sobre 232 km², piscinas olímpicas de 2500 m³ y lluvia diaria para el 23 y 24 de junio comparando P(48) estimado vs. 82,4 mm real | Función para pasar de mm a m³, cálculo de piscinas olímpicas y diferencias entre acumulados diarios | Verificó a mano 0,1558 m × 232.000.000 m² = 36.145.600 m³, 14.458,2400 piscinas y la diferencia de ±0,5100 mm entre ambos días |
+| 13 | Git (ramas y `main`) | Claude, Sonnet 5.5 (Steven) | Cómo traer los cambios de `main` a su rama y subir avances en Git | Comandos de Git para actualizar ramas y enviar cambios al repositorio remoto | Ejecutó los comandos en terminal/PowerShell y revisó el estado de la rama y los commits |
+| 14 | P4 (`p4_integracion.py`) | Claude, Sonnet 5.5 (Steven) | Dame fórmulas por bloques de Trapecio, Simpson 1/3, Simpson 3/8 y Newton-Cotes n=4 con h = 86.400 s, más exceso sobre caudal base de 268,15 m³/s y porcentaje de Colbún de 1544 Mm³ | Estructura de las funciones por bloques, conversión de m³ a Mm³ y cálculo del exceso sobre el caudal base | Contrastó los valores de integración (como Trapecio = 2652,2549 Mm³ y Simpson 1/3 = 2666,1292 Mm³) y el exceso (2388,1113 Mm³) a mano y con la salida del script |
+| 15 | P5 (`p5_volumenes.py`) | Claude, Sonnet 5.5 (Steven) | Lluvia en mm a volumen en m³ sobre 232 km², piscinas olímpicas de 2500 m³ y lluvia diaria para el 23 y 24 de junio comparando P(48) estimado vs. 82,4 mm real | Función para pasar de mm a m³, cálculo de piscinas olímpicas y diferencias entre acumulados diarios | Verificó a mano 0,1558 m × 232.000.000 m² = 36.145.600 m³, 14.458,2400 piscinas y la diferencia de ±0,5100 mm entre ambos días |
 | 16 | Verificación P1 y P2 | Claude, Sonnet 5.5 | "Se podria verificar con Numpy?" | Script `verificacion_numpy.py` y ajustes en las secciones de IA | Lo ejecuté y sus resultados coinciden con los de mis scripts |
 
 ### Errores y límites de la IA detectados
