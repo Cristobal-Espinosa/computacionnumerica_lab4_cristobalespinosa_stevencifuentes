@@ -310,7 +310,7 @@ Es decir, la integral de la intensidad es la lluvia acumulada total. En forma di
 
 ### 5.4 Confiabilidad de los volúmenes de P4
 
-Elegimos Simpson 1/3 (2666,1292 Mm³): su error es O(h⁴), mejor que el O(h²) del trapecio, y sus parábolas en bloques de 2 días suponen menos suavidad que n = 4, algo importante porque el caudal salta de 1072,99 a 3442,50 m³/s en un día. Las cuatro reglas difieren solo 0,5%, pero usan promedios diarios modelados, así que el volumen real tiene más incertidumbre que esa diferencia.
+Aunque los órdenes teóricos son O(h²) para el trapecio, O(h⁴) para Simpson 1/3 y 3/8, y O(h⁶) para Newton-Cotes n = 4, un orden mayor exige suavidad en la función, supuesto que falla cuando el caudal salta de 1072,99 a 3442,50 m³/s en un día. Elegimos Simpson 1/3 (2666,1292 Mm³) por sobre Simpson 3/8 (2666,2148 Mm³) porque comparten el mismo orden O(h⁴) y sus resultados casi coinciden (difieren en menos de 0,1 Mm³), pero Simpson 1/3 usa bloques más cortos de 2 tramos. Finalmente, como los datos son promedios diarios y no valores instantáneos, usar un orden más alto no agrega información que los datos no tienen y las cuatro reglas coinciden dentro de un 0,5 %.
 
 ## Prompts utilizados
 
