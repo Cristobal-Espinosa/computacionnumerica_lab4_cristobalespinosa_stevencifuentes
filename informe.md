@@ -23,6 +23,8 @@ f[xᵢ,…,xᵢ₊ₖ] = (f[xᵢ₊₁,…,xᵢ₊ₖ] − f[xᵢ,…,xᵢ₊ₖ
 
 Ejemplo: f[39,42] = (77,1 − 74,4)/(42 − 39) = 0,9000 mm/h.
 
+Las diferencias divididas de primer orden muestran la intensidad media de lluvia en cada tramo (en mm/h): pasa de valores moderados como 0,4333 mm/h en el tramo [42, 45] a cerca de 2 mm/h en los tramos siguientes (2,0333 y 2,0667 mm/h), reflejando el aumento de la acumulación hacia el peak del sistema frontal.
+
 ### 1.2 Elección de la fórmula y estimación de P(48)
 
 Distancia de t = 48 a x₀ = 39: 9 h. Distancia a x₄ = 54: 6 h. Como t = 48 está más cerca de x₄, conviene la **fórmula regresiva** (usa la diagonal inferior de la tabla):
@@ -44,6 +46,8 @@ Términos calculados con coeficientes sin redondear:
 Con el nodo extra (6 nodos), f[x₀,…,x₅] = 1,7147×10⁻⁴mm/h⁵. El término del error es:
 
 E ≈ f[x₀,…,x₅](t−x₀)(t−x₁)(t−x₂)(t−x₃)(t−x₄) = 1,7147×10⁻⁴ · (9)(6)(3)(−3)(−6) = **+0,5000 mm**
+
+Un error estimado de +0,5000 mm es pequeño frente a la lluvia acumulada estimada de N(48) = 82,9100 mm (equivale a cerca del 0,6 % de ese valor), aunque en este caso tiene signo opuesto al error real de −0,5100 mm.
 
 ### 1.4 Error real y comparación
 
@@ -73,6 +77,8 @@ P₃(t) = a₃t³ + a₂t² + a₁t + a₀, con filas [t³, t², t, 1]:
 
 Resuelto por eliminación gaussiana con pivoteo parcial:
 **P₃(t) = −329,9750 t³ + 824,8050 t² + 1874,6800 t + 1072,9900** [m³/s]
+
+El polinomio P₃(t) aproxima la evolución del caudal del río Maule en el intervalo t ∈ [0, 3] días (22 al 25 de junio de 2023), donde el coeficiente independiente a₀ = 1072,9900 m³/s corresponde al caudal inicial en t = 0; es válido únicamente dentro de ese rango de interpolación y no conviene extrapolarlo fuera de él.
 
 ### 2.2 Forma de Lagrange y verificación en t = 2,5
 
@@ -205,6 +211,8 @@ V ≈ (h/2) [Q₀ + 2(Q₁ + … + Q₁₁) + Q₁₂]
 
 V ≈ 43.200 · [1072,99 + 2(29.416,72) + 1488,36] = 43.200 · 61.394,79 = 2.652.254.928 m³ = **2652,2549 Mm³**
 
+Este volumen de 2652,2549 Mm³ representa el agua total que pasó por el río en los 12 días según la regla del trapecio compuesto, y es el valor más bajo obtenido entre las cuatro reglas de Newton-Cotes.
+
 ### 4.2 Simpson 1/3 (6 bloques de 2 tramos)
 
 V ≈ Σ (h/3) [Q₂ₖ + 4Q₂ₖ₊₁ + Q₂ₖ₊₂], con h/3 = 28.800 s.
@@ -218,6 +226,8 @@ V ≈ Σ (h/3) [Q₂ₖ + 4Q₂ₖ₊₁ + Q₂ₖ₊₂], con h/3 = 28.800 s.
 
 Suma de los 6 bloques: 2.666.129.184 m³ = **2666,1292 Mm³**
 
+Simpson 1/3 entrega 2666,1292 Mm³, lo que difiere en +13,8743 Mm³ (unos 13,9 Mm³) respecto del trapecio al aproximar cada par de tramos con una parábola.
+
 ### 4.3 Simpson 3/8 (4 bloques de 3 tramos)
 
 V ≈ Σ (3h/8) [Q₃ₖ + 3Q₃ₖ₊₁ + 3Q₃ₖ₊₂ + Q₃ₖ₊₃], con 3h/8 = 32.400 s.
@@ -226,8 +236,9 @@ V ≈ Σ (3h/8) [Q₃ₖ + 3Q₃ₖ₊₁ + 3Q₃ₖ₊₂ + Q₃ₖ₊₃], con
 - [6,9]: 32.400 (1980,53 + 3·1658,59 + 3·1457,81 + 1329,45) = 410.157.432 m³
 - [9,12]: 32.400 (1329,45 + 3·1376,21 + 3·1533,62 + 1488,36) = 374.132.520 m³
 
-
 Suma de los 4 bloques: 2.666.214.792 m³ = **2666,2148 Mm³**
+
+Simpson 3/8 arroja 2666,2148 Mm³ y difiere en menos de 0,1 Mm³ (0,0856 Mm³) frente a Simpson 1/3, mostrando que ambas reglas de orden superior coinciden casi exactamente en este cálculo.
 
 ### 4.4 Newton-Cotes cerrada de n = 4 (3 bloques de 4 tramos)
 
@@ -236,8 +247,9 @@ V ≈ Σ (2h/45) [7Q₄ₖ + 32Q₄ₖ₊₁ + 12Q₄ₖ₊₂ + 32Q₄ₖ₊₃
 - [4,8]: 3.840 (7·3530,83 + 32·2414,46 + 12·1980,53 + 32·1658,59 + 7·1457,81) = 725.853.849,6 m³
 - [8,12]: 3.840 (7·1457,81 + 32·1329,45 + 12·1376,21 + 32·1533,62 + 7·1488,36) = 494.422.848 m³
 
-
 Suma de los 3 bloques: 2.659.963.276,8 m³ = **2659,9633 Mm³**
+
+Newton-Cotes cerrada con n = 4 entrega 2659,9633 Mm³, quedando en una posición intermedia entre el trapecio (2652,2549 Mm³) y las dos reglas de Simpson (≈ 2666,1–2666,2 Mm³).
 
 ### 4.5 Exceso sobre el caudal base y comparación con Colbún
 
@@ -271,6 +283,8 @@ La diferencia entre el menor y el mayor es ≈ 0,5 %, por lo que las cuatro regl
 Volumen = 0,1558 m × 232.000.000 m² = **36.145.600 m³**
 
 Piscinas olímpicas de 2.500 m³: 36.145.600 / 2500 = **14.458,2400 piscinas**.
+
+Los 36.145.600 m³ caídos sobre Talca en 4 días equivalen a 14.458,2400 piscinas olímpicas de 2.500 m³; en comparación con el volumen total del río calculado en P4 (≈ 2652–2666 Mm³), es una fracción menor (alrededor del 1,36 %), aunque corresponde a 4 días de lluvia sobre Talca frente a 12 días de escurrimiento del caudal del Maule.
 
 ### 5.2 Lluvia del 23 y del 24 de junio
 
