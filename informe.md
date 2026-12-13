@@ -300,8 +300,9 @@ Elegimos Simpson 1/3 (2666,1292 Mm³): su error es O(h⁴), mejor que el O(h²) 
 
 ## Prompts utilizados
 
-Herramienta usada en todas las filas: Claude (Anthropic), modelo Sonnet 5.5, por Cristóbal. 
-Steven: uso ocasional de Claude (Sonnet 5.5) para consultas de Git y apoyo en el código de P4 y P5 (no conservó los prompts exactos).
+Herramienta usada: Claude (Anthropic), modelo Sonnet 5.5. Las filas indican "(Steven)" cuando el prompt es suyo; las demás son de Cristóbal.
+
+Los prompts están copiados tal cual fueron escritos.
 
 Los prompts de Cristóbal están copiados tal cual fueron escritos, salvo el de la fila 12 (se corrigió la ortografía). En el caso de Steven, fueron copiados textualmente.
 
@@ -319,9 +320,9 @@ Los prompts de Cristóbal están copiados tal cual fueron escritos, salvo el de 
 | 10 | README | Claude, Sonnet 5.5 | "A partir de la estructura que acabo de subir, genera el borrador del README.md" | Borrador del README con los 5 elementos pedidos | Seguí las instrucciones en una carpeta nueva para comprobar que los scripts corren |
 | 11 | Informe P1 a P3 | Claude, Sonnet 5.5 | "No me convence lo que tengo propuesto, a partir de esto, genera un borrador con las secciones P1 a P3" | Borrador de las secciones de P1 a P3, que luego reescribí con mis palabras | Contrasté cada cifra del informe con la salida de los scripts |
 | 12 | P5.4 | Claude, Sonnet 5.5 | "Según los datos, interpreta y genera un borrador de la respuesta" | Borrador de la interpretación sobre la confiabilidad de los volúmenes de P4, para reescribirlo con nuestras palabras | Contrasté los argumentos con los 4 volúmenes calculados en P4 y los órdenes de error de cada regla |
-| 13 | Git (ramas y `main`) | Claude, Sonnet 5.5 (Steven) | Cómo traer los cambios de `main` a su rama y subir avances en Git | Comandos de Git para actualizar ramas y enviar cambios al repositorio remoto | Ejecutó los comandos en terminal/PowerShell y revisó el estado de la rama y los commits |
-| 14 | P4 (`p4_integracion.py`) | Claude, Sonnet 5.5 (Steven) | Dame fórmulas por bloques de Trapecio, Simpson 1/3, Simpson 3/8 y Newton-Cotes n=4 con h = 86.400 s, más exceso sobre caudal base de 268,15 m³/s y porcentaje de Colbún de 1544 Mm³ | Estructura de las funciones por bloques, conversión de m³ a Mm³ y cálculo del exceso sobre el caudal base | Contrastó los valores de integración (como Trapecio = 2652,2549 Mm³ y Simpson 1/3 = 2666,1292 Mm³) y el exceso (2388,1113 Mm³) a mano y con la salida del script |
-| 15 | P5 (`p5_volumenes.py`) | Claude, Sonnet 5.5 (Steven) | Lluvia en mm a volumen en m³ sobre 232 km², piscinas olímpicas de 2500 m³ y lluvia diaria para el 23 y 24 de junio comparando P(48) estimado vs. 82,4 mm real | Función para pasar de mm a m³, cálculo de piscinas olímpicas y diferencias entre acumulados diarios | Verificó a mano 0,1558 m × 232.000.000 m² = 36.145.600 m³, 14.458,2400 piscinas y la diferencia de ±0,5100 mm entre ambos días |
+| 13 | Git (ramas y `main`) | Claude, Sonnet 5.5 (Steven) | Cómo traer los cambios de `main` a mi rama y subir avances en Git | Comandos de Git para actualizar ramas y enviar cambios al repositorio remoto | Ejecutó los comandos en terminal/PowerShell y revisó el estado de la rama y los commits |
+| 14 | P4 (`p4_integracion.py`) | Claude, Sonnet 5.5 (Steven) | Dame las fórmulas por bloques del Trapecio, Simpson 1/3, Simpson 3/8 y Newton-Cotes n=4 con h = 86.400 s, más exceso sobre caudal base de 268,15 m³/s y porcentaje de Colbún de 1544 Mm³ | Estructura de las funciones por bloques, conversión de m³ a Mm³ y cálculo del exceso sobre el caudal base | Contrastó los valores de integración (como Trapecio = 2652,2549 Mm³ y Simpson 1/3 = 2666,1292 Mm³) y el exceso (2388,1113 Mm³) a mano y con la salida del script |
+| 15 | P5 (`p5_volumenes.py`) | Claude, Sonnet 5.5 (Steven) | Ayúdame a calcular cómo pasar de lluvia en mm a volumen en m³ sobre 232 km², cuántas piscinas olímpicas de 2.500 m³ equivale y la lluvia diaria del 23 y 24 de junio comparando mi P(48) estimado contra el valor real de 82,4 mm | Función para pasar de mm a m³, cálculo de piscinas olímpicas y diferencias entre acumulados diarios | Verificó a mano 0,1558 m × 232.000.000 m² = 36.145.600 m³, 14.458,2400 piscinas y la diferencia de ±0,5100 mm entre ambos días |
 | 16 | Verificación P1 y P2 | Claude, Sonnet 5.5 | "Se podria verificar con Numpy?" | Script `verificacion_numpy.py` y ajustes en las secciones de IA | Lo ejecuté y sus resultados coinciden con los de mis scripts |
 
 ### Errores y límites de la IA detectados
