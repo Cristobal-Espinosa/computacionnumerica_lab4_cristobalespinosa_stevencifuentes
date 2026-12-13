@@ -23,7 +23,7 @@ f[xᵢ,…,xᵢ₊ₖ] = (f[xᵢ₊₁,…,xᵢ₊ₖ] − f[xᵢ,…,xᵢ₊ₖ
 
 Ejemplo: f[39,42] = (77,1 − 74,4)/(42 − 39) = 0,9000 mm/h.
 
-Las diferencias divididas de primer orden muestran la intensidad media de lluvia en cada tramo (en mm/h): pasa de valores moderados como 0,4333 mm/h en el tramo [42, 45] a cerca de 2 mm/h en los tramos siguientes (2,0333 y 2,0667 mm/h), reflejando el aumento de la acumulación hacia el peak del sistema frontal.
+Las diferencias divididas de primer orden muestran la intensidad media de lluvia en cada tramo (en mm/h): pasa de valores moderados como 0,4333 mm/h en el tramo [42, 45] a cerca de 2 mm/h en los tramos siguientes (2,0333 y 2,0667 mm/h), reflejando que la lluvia se intensificó después de t = 45 h.
 
 ### 1.2 Elección de la fórmula y estimación de P(48)
 
@@ -43,7 +43,7 @@ Términos calculados con coeficientes sin redondear:
 
 ### 1.3 Error estimado con el nodo t = 57
 
-Con el nodo extra (6 nodos), f[x₀,…,x₅] = 1,7147×10⁻⁴mm/h⁵. 
+Con el nodo extra (6 nodos):
 f[x₀,…,x₅] = (f[x₁,…,x₅] − f[x₀,…,x₄]) / (x₅ − x₀) = (0,00069959 − (−0,00238683)) / (57 − 39) = 1,7147×10⁻⁴ mm/h⁵
 
 El término del error es:
@@ -108,12 +108,14 @@ Con Vandermonde también da 5758,8619 m³/s: ambas formas coinciden, como corres
 
 P₃′(t) = −989,9250 t² + 1649,6100 t + 1874,6800 = 0
 
+Por la fórmula cuadrática:
+
+```
 t = [−1649,61 ± √(1649,61² − 4·(−989,925)·1874,68)] / (2·(−989,925))
   = (−1649,61 ± 3185,0249) / (−1979,85)
-
+```
 t₁ = −0,7755 d y t₂ = 2,4419 d
 
-Por la fórmula cuadrática: t₁ = −0,7755 y t₂ = 2,4419.
 
 **Raíz elegida: t₂ = 2,4419 d**, porque:
 - cae dentro del rango de datos [0, 3] (t₁ es anterior al inicio del evento);

@@ -30,8 +30,8 @@ computacionnumerica_lab4_cristobalespinosa_stevencifuentes/
 │   ├── p1_newton.py
 │   ├── p2_vandermonde_lagrange.py
 │   ├── p3_derivacion.py
-│   ├── p4_integracion.py
-│   └── p5_volumenes.py
+│   ├── p5_volumenes.py
+│   └── verificacion_numpy.py
 └── results/
     └── (salidas de cada script)
 ```
@@ -55,6 +55,8 @@ python -m venv .venv
 pip install -r requirements.txt
 ```
 
+En Linux o Mac, activar el entorno con `source .venv/bin/activate`.
+
 **3. Ejecutar cada script desde la raíz del repositorio:**
 
 | Pregunta | Comando |
@@ -64,6 +66,7 @@ pip install -r requirements.txt
 | P3 - Diferenciación | `python src/p3_derivacion.py` |
 | P4 - Integración | `python src/p4_integracion.py` |
 | P5 - Volúmenes | `python src/p5_volumenes.py` |
+| Verificación con NumPy (P1 y P2) | `python src/verificacion_numpy.py` |
 
 Notas:
 
@@ -75,5 +78,5 @@ Notas:
 
 El detalle de cada prompt está en el apartado "Prompts utilizados" de `informe.md`.
 
-- Claude (Anthropic, Sonnet 5.5), usado por Cristóbal: Consultas de estudio sobre las fórmulas (cuadrática de P2.3, unicidad del polinomio de Newton, origen de Newton-Cotes n = 4 y elección del paso h).
+- Claude (Anthropic, Sonnet 5.5), usado por Cristóbal: Consultas de estudio sobre las fórmulas (cuadrática de P2.3, unicidad del polinomio de Newton, origen de Newton-Cotes n = 4 y elección del paso h), apoyo en Git, corecciones de códigos de P1 a P5.
 - Claude (Anthropic, Sonnet 5.5), usado por Steven: Consultas ocasionales de Git y apoyo en el código de integración y volúmenes (P4 y P5).
