@@ -41,6 +41,8 @@ Términos calculados con coeficientes sin redondear:
 - Regresiva: 96,8000 − 12,4000 + 0,0667 − 0,7833 − 0,7733 ≈ 82,9100 mm
 - Progresiva: 74,4000 + 8,1000 − 4,2000 + 3,4500 + 1,1600 = 82,9100 mm
 
+Este valor de 82,9100 mm corresponde a la lluvia acumulada estimada desde el 22 de junio hasta las 00:00 del 24 de junio (t = 48 h); frente al acumulado total de los 4 días (155,8000 mm), representa cerca del 53 % de toda la lluvia del evento, lo que indica que a la mitad del período ya había caído más de la mitad del agua.
+
 ### 1.3 Error estimado con el nodo t = 57
 
 Con el nodo extra (6 nodos):
@@ -150,6 +152,8 @@ P₂(t) = −1155,0450 t² + 5504,4050 t − 906,8600
 
 Vértice: t* = −b/(2a) = −5504,4050 / (2·(−1155,0450)) = **2,3828 d** (≈ 24 jun, 09:11 GMT), con Q máx = **5650,9958 m³/s**.
 
+Q máx = P₂(2,3828) = −1155,0450(2,3828)² + 5504,4050(2,3828) − 906,8600 = −6558,0404 + 13115,8962 − 906,8600 = **5650,9958 m³/s**
+
 | | Grado 3 | Grado 2 |
 |---|---|---|
 | t* [d] | 2,4419 | 2,3828 |
@@ -186,6 +190,8 @@ Con h = 1 h se usan las lecturas de las 05:00 y 07:00, que rodean las 06:00. Con
 4,5000 mm/h = 0,0045 m/h
 
 0,0045 m/h × 232.000.000 m² = **1.044.000 m³/h** (≈ 417,6 piscinas olímpicas de 2.500 m³ por hora)
+
+En el momento de mayor intensidad (25 de junio a las 06:00, con 4,5000 mm/h), sobre Talca caía el equivalente a 1.044.000 m³/h —unos 290 m³/s—, lo que es comparable con el caudal base del río Maule antes del temporal (268,15 m³/s).
 
 ### 3.4 Tasa de variación del caudal (h = 1 día)
 
